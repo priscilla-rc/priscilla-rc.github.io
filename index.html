@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Priscilla Rodriguez Chaves</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #1a2e4a;
+      --gold: #c09a4e;
+      --light-gold: #f5eed8;
+      --gray: #6b7280;
+      --border: #e5e7eb;
+      --text: #1f2937;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: #fff; font-size: 15px; line-height: 1.75; }
+    nav { background: var(--navy); display: flex; justify-content: center; gap: 0; }
+    nav button { background: none; border: none; color: rgba(255,255,255,0.72); font-family: 'Inter', sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; padding: 1rem 2.2rem; cursor: pointer; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
+    nav button:hover { color: #fff; }
+    nav button.active { color: var(--gold); border-bottom: 2px solid var(--gold); }
+    .page { display: none; }
+    .page.active { display: block; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, #243d5c 100%); color: #fff; padding: 5rem 2rem 4rem; text-align: center; }
+    .hero-photo { width: 170px; height: 170px; border-radius: 50%; object-fit: cover; object-position: center top; border: 4px solid var(--gold); margin: 0 auto 1.8rem; display: block; }
+    .hero h1 { font-family: 'EB Garamond', serif; font-size: 2.6rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .hero .subtitle { color: var(--gold); font-size: 0.95rem; font-weight: 500; letter-spacing: 0.04em; margin-bottom: 0.25rem; }
+    .hero .institution { color: rgba(255,255,255,0.65); font-size: 0.9rem; }
+    .about-section { max-width: 760px; margin: 0 auto; padding: 4rem 2rem 3rem; }
+    .section-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+    .about-section p { color: #374151; font-size: 1rem; line-height: 1.85; margin-bottom: 1.2rem; }
+    .about-section p:last-of-type { margin-bottom: 0; }
+    .contact-block { max-width: 760px; margin: 0 auto; padding: 2.5rem 2rem 4rem; border-top: 1px solid var(--border); margin-top: 1rem; }
+    .contact-block .section-label { margin-bottom: 1rem; }
+    .contact-block a { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--navy); text-decoration: none; font-size: 0.95rem; margin-right: 2rem; margin-bottom: 0.5rem; font-weight: 500; }
+    .contact-block a:hover { color: var(--gold); }
+    .research-section { max-width: 760px; margin: 0 auto; padding: 4rem 2rem; }
+    .research-section h2 { font-family: 'EB Garamond', serif; font-size: 1.9rem; color: var(--navy); margin-bottom: 2.5rem; }
+    .paper { margin-bottom: 2.2rem; padding-bottom: 2.2rem; border-bottom: 1px solid var(--border); }
+    .paper:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .paper-title { font-family: 'EB Garamond', serif; font-size: 1.15rem; font-weight: 600; color: var(--navy); line-height: 1.45; margin-bottom: 0.3rem; }
+    .paper-authors { font-size: 0.88rem; color: var(--gray); margin-bottom: 0.25rem; }
+    .paper-journal { font-size: 0.88rem; font-style: italic; color: var(--gray); margin-bottom: 0.4rem; }
+    .paper-link { font-size: 0.82rem; color: var(--gold); text-decoration: none; font-weight: 500; }
+    .paper-link:hover { text-decoration: underline; }
+    .paper-status { display: inline-block; margin-top: 0.6rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.18rem 0.65rem; border-radius: 3px; }
+    .status-published { background: #dcfce7; color: #166534; }
+    .status-progress  { background: #dbeafe; color: #1e40af; }
+    .cv-section { max-width: 960px; margin: 0 auto; padding: 3rem 2rem; }
+    .cv-download { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--navy); color: #fff; text-decoration: none; padding: 0.55rem 1.3rem; border-radius: 4px; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 1.8rem; transition: background .2s; }
+    .cv-download:hover { background: var(--gold); }
+    .cv-embed { width: 100%; height: calc(100vh - 120px); border: 1px solid var(--border); border-radius: 4px; display: block; }
+    footer { background: var(--navy); color: rgba(255,255,255,0.4); text-align: center; padding: 1.1rem; font-size: 0.75rem; }
+    @media (max-width: 600px) { .hero h1 { font-size: 2rem; } nav button { padding: 0.9rem 1.1rem; font-size: 0.75rem; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <button class="active" onclick="showTab('home', this)">Home</button>
+  <button onclick="showTab('research', this)">Research</button>
+  <button onclick="showTab('cv', this)">CV</button>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <div class="hero">
+    <img src="photo.png" alt="Priscilla Rodriguez Chaves" class="hero-photo" />
+    <p class="subtitle">PhD Candidate &middot; Technology &amp; Operations Management</p>
+    <h1>Priscilla Rodriguez Chaves</h1>
+    <p class="institution">INSEAD &middot; Fontainebleau, France</p>
+  </div>
+
+  <div class="about-section">
+    <p class="section-label">About</p>
+    <p>I am a PhD candidate in Technology and Operations Management at INSEAD. My research sits at the intersection of behavioral and social issues in organizations and their impact on operational outcomes.</p>
+    <p>My background is in mechanical engineering, and I bring ample industry experience from the energy sector, where I experienced first-hand how social and behavioral dynamics shape firms' operations. These experiences have driven my academic agenda: I study how workforce behaviors, digital technologies, and human decisions interact to produce operational results, with particular attention to gender, digitalization, and vulnerable populations.</p>
+    <p>I use large-scale observational data, field studies, and econometric methods to answer questions that matter to managers and policymakers.</p>
+  </div>
+
+  <div class="contact-block">
+    <p class="section-label">Contact</p>
+    <a href="mailto:priscilla.rodriguez@insead.edu">&#9993;&nbsp; priscilla.rodriguez@insead.edu</a>
+    <a href="https://www.linkedin.com/in/priscilla-rc" target="_blank">&#128279;&nbsp; linkedin.com/in/priscilla-rc</a>
+  </div>
+</div>
+
+<!-- RESEARCH -->
+<div id="research" class="page">
+  <div class="research-section">
+    <p class="section-label">Research</p>
+    <h2>Working Papers &amp; Publications</h2>
+
+    <div class="paper">
+      <p class="paper-title">Digital Traces at Work: Can Email Timestamps Shape Performance Evaluations?</p>
+      <p class="paper-authors">With So Yeon Chun (INSEAD) and Jurgen Mihm (INSEAD)</p>
+    </div>
+
+    <div class="paper">
+      <p class="paper-title">Helping the Most Vulnerable Thrive: Technology-Enabled Support for Preterm Infants, Families, and NICU Medical Teams</p>
+      <p class="paper-authors">With So Yeon Chun (INSEAD), Duygu Altop (Cubtale Inc.), Selin Tamer (Cubtale Inc.), and Hafis Ibrahim (Corniche Hospital, Abu Dhabi)</p>
+    </div>
+
+    <div class="paper">
+      <p class="paper-title">Corporate Misconduct in GVCs: Challenges and Potential Avenues for MNEs</p>
+      <p class="paper-authors">With Federica Nieri (University of Pisa) and Luciano Ciravegna (INCAE Business School)</p>
+      <p class="paper-journal">Journal of Industrial and Business Economics, 2023</p>
+      <a href="https://doi.org/10.1007/s40812-022-00235-z" class="paper-link" target="_blank">doi.org/10.1007/s40812-022-00235-z &rarr;</a>
+    </div>
+
+    <div class="paper">
+      <p class="paper-title">Innovation in the Public Sector: The Costa Rican Primary Healthcare Model</p>
+      <p class="paper-authors">With Andrea Prado (INCAE Business School) and Alvaro Salas (University of Costa Rica)</p>
+      <p class="paper-journal">Health Management, Policy, and Innovation</p>
+      <a href="https://hmpi.org/2019/11/02/innovation-in-the-public-sector-the-costa-rican-primary-healthcare-model/" class="paper-link" target="_blank">Read article &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<!-- CV -->
+<div id="cv" class="page">
+  <div class="cv-section">
+    <p class="section-label">Curriculum Vitae</p>
+    <a href="CV_Priscilla_Rodriguez.pdf" class="cv-download" target="_blank" download>&#8595; Download PDF</a>
+    <iframe class="cv-embed" src="CV_Priscilla_Rodriguez.pdf" title="Curriculum Vitae"></iframe>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 Priscilla Rodriguez Chaves &middot; INSEAD Technology &amp; Operations Management
+</footer>
+
+<script>
+  function showTab(tab, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById(tab).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
